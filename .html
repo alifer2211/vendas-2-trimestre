@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Loja Simples</title>
+</head>
+<body>
+  <h1>Loja Online</h1>
+
+  <h2 id="nomeA">Produto A</h2>
+  <input type="text" placeholder="Nome do produto A" 
+        >
+  <p>Preço: R$ <input type="number" id="precoA" value="50" oninput="atualizarTotal()"></p>
+
+  <h2 id="nomeB">Produto B</h2>
+  <input type="text" placeholder="Nome do produto B" 
+         oninput="atualizarNome('B', this.value)">
+  <p>Preço: R$ <input type="number" id="precoB" value="30" oninput="atualizarTotal()"></p>
+
+  <h2 id="totalBruto">Total sem desconto: R$ 0</h2>
+  <h2 id="totalDesconto">Total com 10% de desconto: R$ 0</h2>
+
+  <label>Parcelar em até: 
+    <select id="parcelas" onchange="atualizarTotal()">
+      <option value="1">1x</option>
+      <option value="2">2x</option>
+      <option value="3">3x</option>
+      <option value="4">4x</option>
+      <option value="5">5x</option>
+      <option value="6">6x</option>
+      <option value="7">7x</option>
+      <option value="8">8x</option>
+      <option value="9">9x</option>
+      <option value="10">10x</option>
+    </select>
+  </label>
+
+  <h3 id="parcelado">Parcelado: R$ 0</h3>
+
+  <script>
+    function atualizarNome(produto, novoNome) {
+      if (produto === 'A') {
+        document.getElementById('nomeA').innerText = novoNome || "Produto A";
+      } else if (produto === 'B') {
+        document.getElementById('nomeB').innerText = novoNome || "Produto B";
+      }
+    }
+
+    function atualizarTotal() {
+      const precoA = parseFloat(document.getElementById('precoA').value) || 0;
+      const precoB = parseFloat(document.getElementById('precoB').value) || 0;
+
+      const totalBruto = precoA + precoB;
+      document.getElementById('totalBruto').innerText = "Total sem desconto: R$ " + totalBruto.toFixed(2);
+
+      const totalComDesconto = totalBruto * 0.9;
+      document.getElementById('totalDesconto').innerText = "Total com 10% de desconto: R$ " + totalComDesconto.toFixed(2);
+
+      const parcelas = parseInt(document.getElementById('parcelas').value);
+      const valorParcela = totalComDesconto / parcelas;
+      document.getElementById('parcelado').innerText = 
+        "Parcelado em " + parcelas + "x de R$ " + valorParcela.toFixed(2);
+    }
+  </script>
+</body>
+</html>
